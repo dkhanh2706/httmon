@@ -1,0 +1,1407 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ôn tập trắc nghiệm Hệ thống thông minh</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #dbeafe, #f5d0fe, #fee2e2);
+        color: #1f2937;
+        padding: 30px 15px;
+      }
+
+      .container {
+        max-width: 950px;
+        margin: auto;
+        background: rgba(255, 255, 255, 0.92);
+        border-radius: 24px;
+        padding: 28px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 25px;
+      }
+
+      .header h1 {
+        font-size: 32px;
+        color: #4f46e5;
+        margin-bottom: 10px;
+      }
+
+      .header p {
+        color: #6b7280;
+        font-size: 16px;
+      }
+
+      .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 25px;
+        background: #f3f4f6;
+        padding: 15px;
+        border-radius: 16px;
+      }
+
+      select,
+      button {
+        border: none;
+        outline: none;
+        border-radius: 12px;
+        padding: 12px 16px;
+        font-size: 15px;
+        cursor: pointer;
+      }
+
+      select {
+        background: white;
+        border: 1px solid #d1d5db;
+        min-width: 230px;
+      }
+
+      button {
+        background: #4f46e5;
+        color: white;
+        font-weight: bold;
+        transition: 0.2s;
+      }
+
+      button:hover {
+        background: #4338ca;
+        transform: translateY(-1px);
+      }
+
+      .score-box {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+
+      .score-card {
+        background: white;
+        border-radius: 15px;
+        padding: 14px 22px;
+        min-width: 140px;
+        text-align: center;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .score-card span {
+        display: block;
+        font-size: 24px;
+        font-weight: bold;
+        color: #4f46e5;
+      }
+
+      .question-card {
+        background: white;
+        border-radius: 18px;
+        padding: 22px;
+        margin-bottom: 18px;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+      }
+
+      .question-title {
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 16px;
+        line-height: 1.5;
+      }
+
+      .answers {
+        display: grid;
+        gap: 10px;
+      }
+
+      .answer {
+        padding: 13px 15px;
+        border: 2px solid #e5e7eb;
+        border-radius: 14px;
+        cursor: pointer;
+        background: #f9fafb;
+        transition: 0.2s;
+      }
+
+      .answer:hover {
+        border-color: #818cf8;
+        background: #eef2ff;
+      }
+
+      .answer.selected {
+        border-color: #4f46e5;
+        background: #eef2ff;
+        font-weight: bold;
+      }
+
+      .answer.correct {
+        border-color: #16a34a;
+        background: #dcfce7;
+        color: #166534;
+        font-weight: bold;
+      }
+
+      .answer.wrong {
+        border-color: #dc2626;
+        background: #fee2e2;
+        color: #991b1b;
+        font-weight: bold;
+      }
+
+      .actions {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+      }
+
+      .btn-secondary {
+        background: #111827;
+      }
+
+      .btn-secondary:hover {
+        background: #030712;
+      }
+
+      .result {
+        display: none;
+        text-align: center;
+        background: linear-gradient(135deg, #4f46e5, #9333ea);
+        color: white;
+        padding: 24px;
+        border-radius: 20px;
+        margin: 25px 0;
+        font-size: 20px;
+        font-weight: bold;
+      }
+
+      .result.show {
+        display: block;
+      }
+
+      .note {
+        text-align: center;
+        margin-top: 18px;
+        color: #6b7280;
+        font-size: 14px;
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          padding: 20px;
+        }
+
+        .header h1 {
+          font-size: 25px;
+        }
+
+        .top-bar {
+          justify-content: center;
+        }
+
+        select,
+        button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>Ôn tập trắc nghiệm</h1>
+        <p>Hệ thống thông minh - Fuzzy Logic - MLP - CNN - RNN - Transformer</p>
+      </div>
+
+      <div class="top-bar">
+        <select id="chapterSelect">
+          <option value="all">Tất cả chương</option>
+          <option value="1">Chương 1 - Hệ thống thông minh</option>
+          <option value="2">Chương 2 - Fuzzy Logic</option>
+          <option value="3">Chương 3 - MLP</option>
+          <option value="4">Chương 4 - CNN</option>
+          <option value="5">Chương 5 - RNN/LSTM</option>
+          <option value="6">Chương 6 - Transformer</option>
+        </select>
+        <button onclick="loadQuiz()">Tải câu hỏi</button>
+      </div>
+
+      <div class="score-box">
+        <div class="score-card">Số câu <span id="totalCount">0</span></div>
+        <div class="score-card">Đã chọn <span id="answeredCount">0</span></div>
+        <div class="score-card">Điểm <span id="scoreCount">0</span></div>
+      </div>
+
+      <div id="result" class="result"></div>
+      <div id="quiz"></div>
+
+      <div class="actions">
+        <button onclick="submitQuiz()">Nộp bài</button>
+        <button class="btn-secondary" onclick="resetQuiz()">Làm lại</button>
+        <button class="btn-secondary" onclick="randomQuiz()">
+          Trộn câu hỏi
+        </button>
+      </div>
+
+      <p class="note">
+        Mẹo: Chọn từng chương để ôn nhanh, hoặc chọn tất cả chương để luyện tổng
+        hợp.
+      </p>
+    </div>
+
+    <script>
+      const questions = [
+        // ================= CHƯƠNG 1 =================
+        {
+          chapter: 1,
+          question:
+            "Điểm khác biệt lớn nhất giữa hệ thống thông minh và hệ thống điều khiển truyền thống là gì?",
+          answers: [
+            "Có sử dụng điện",
+            "Có khả năng học và thích nghi",
+            "Có dùng cảm biến",
+            "Có dùng máy tính",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 1,
+          question:
+            "Thành phần nào đóng vai trò 'bộ não' trong hệ thống thông minh?",
+          answers: [
+            "Sensor",
+            "Actuator",
+            "Intelligent Controller",
+            "Environment",
+          ],
+          correct: 2,
+        },
+        {
+          chapter: 1,
+          question:
+            "Trong hệ thống HVAC, biến nào KHÔNG phải biến hệ thống quan trọng?",
+          answers: [
+            "Nhiệt độ trong phòng",
+            "Độ ẩm",
+            "Số người",
+            "Màu sơn tường",
+          ],
+          correct: 3,
+        },
+        {
+          chapter: 1,
+          question:
+            "Công nghệ nào thường dùng để xử lý hình ảnh từ camera để đếm số người trong HVAC?",
+          answers: ["MLP", "CNN", "RNN", "ARIMA"],
+          correct: 1,
+        },
+        {
+          chapter: 1,
+          question: "Fallback nghĩa là gì?",
+          answers: [
+            "Ngắt hệ thống hoàn toàn khi lỗi",
+            "Chuyển sang chế độ an toàn nhất",
+            "Chuyển sang phương án điều khiển đơn giản hơn",
+            "Khởi động lại hệ thống",
+          ],
+          correct: 2,
+        },
+        {
+          chapter: 1,
+          question:
+            "Tầng nào trong Edge–Fog–Cloud đảm bảo hoạt động tối thiểu khi mất Internet?",
+          answers: ["Cloud", "Fog", "Edge", "Database"],
+          correct: 2,
+        },
+        {
+          chapter: 1,
+          question: "Logic mờ giúp hệ thống điều khiển như thế nào?",
+          answers: [
+            "Điều khiển cứng nhắc",
+            "Điều khiển mượt mà",
+            "Chỉ xử lý dữ liệu số",
+            "Không cần dữ liệu đầu vào",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 1,
+          question: "MPC là viết tắt của gì?",
+          answers: [
+            "Machine Predictive Controller",
+            "Model Predictive Control",
+            "Multi Process Controller",
+            "Maximum Power Control",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 1,
+          question: "Điều khiển thông minh luôn có yếu tố nào?",
+          answers: ["Game Engine", "Vòng phản hồi", "Blockchain", "GPU"],
+          correct: 1,
+        },
+        {
+          chapter: 1,
+          question: "XAI có mục đích gì?",
+          answers: [
+            "Tăng tốc GPU",
+            "Giải thích quyết định của AI",
+            "Mã hóa dữ liệu",
+            "Giảm điện năng tiêu thụ",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 1,
+          question: "Neuro-Fuzzy là sự kết hợp giữa gì?",
+          answers: [
+            "CNN và RNN",
+            "Logic mờ và mạng nơ-ron",
+            "ARIMA và MLP",
+            "Transformer và CNN",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 1,
+          question: "RL học thông qua cơ chế nào?",
+          answers: [
+            "Copy dữ liệu",
+            "Thưởng và phạt",
+            "Nén dữ liệu",
+            "Chuẩn hóa dữ liệu",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 1,
+          question: "Fail-safe xảy ra khi nào?",
+          answers: [
+            "Hệ thống hoạt động bình thường",
+            "Có lỗi nghiêm trọng cần đưa về trạng thái an toàn",
+            "Muốn tăng hiệu suất",
+            "Mất dữ liệu huấn luyện",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 1,
+          question: "Hệ chuyên gia thường dùng cấu trúc luật nào?",
+          answers: ["FOR-WHILE", "IF-THEN", "CASE-SWITCH", "LOOP"],
+          correct: 1,
+        },
+        {
+          chapter: 1,
+          question: "Variable Table dùng để làm gì?",
+          answers: [
+            "Chạy GPU",
+            "Chuẩn hóa thông tin biến hệ thống",
+            "Tăng tốc training",
+            "Giảm số cảm biến",
+          ],
+          correct: 1,
+        },
+
+        // ================= CHƯƠNG 2 =================
+        {
+          chapter: 2,
+          question: "Logic mờ được tạo ra để xử lý vấn đề nào?",
+          answers: [
+            "Dữ liệu nhị phân tuyệt đối",
+            "Dữ liệu mơ hồ, không chắc chắn",
+            "Dữ liệu hình ảnh",
+            "Dữ liệu âm thanh",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 2,
+          question: "Giá trị của hàm thuộc μ(x) nằm trong khoảng nào?",
+          answers: ["[-1,1]", "[0,10]", "[0,1]", "[-∞,+∞]"],
+          correct: 2,
+        },
+        {
+          chapter: 2,
+          question: "Hàm thuộc nào phổ biến nhất do đơn giản và dễ tính toán?",
+          answers: ["Gaussian", "Bell", "Sigmoid", "Tam giác"],
+          correct: 3,
+        },
+        {
+          chapter: 2,
+          question: "Trong Mamdani, toán tử AND thường dùng phép nào?",
+          answers: ["MAX", "SUM", "MIN", "PRODUCT"],
+          correct: 2,
+        },
+        {
+          chapter: 2,
+          question: "Bước chuyển dữ liệu crisp thành fuzzy gọi là gì?",
+          answers: [
+            "Aggregation",
+            "Fuzzification",
+            "Defuzzification",
+            "Optimization",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 2,
+          question: "Phương pháp giải mờ phổ biến và chính xác nhất là gì?",
+          answers: ["LoM", "SoM", "Centroid", "Mean"],
+          correct: 2,
+        },
+        {
+          chapter: 2,
+          question: "Hàm Gaussian có tham số σ dùng để làm gì?",
+          answers: [
+            "Điều khiển độ rộng đường cong",
+            "Điều khiển chiều cao",
+            "Xác định output",
+            "Xác định input",
+          ],
+          correct: 0,
+        },
+        {
+          chapter: 2,
+          question:
+            "Trong fuzzy pipeline, bước gộp các luật được kích hoạt gọi là gì?",
+          answers: ["Aggregation", "Activation", "Matching", "Scaling"],
+          correct: 0,
+        },
+        {
+          chapter: 2,
+          question: "Ưu điểm lớn nhất của Fuzzy Logic trong điều khiển là gì?",
+          answers: [
+            "Điều khiển mượt mà",
+            "Không cần input",
+            "Không cần luật",
+            "Không cần cảm biến",
+          ],
+          correct: 0,
+        },
+        {
+          chapter: 2,
+          question: "Trong bài toán HVAC, output fuzzy thường là gì?",
+          answers: ["Độ ẩm", "Công suất AC", "Số người", "Nhiệt độ ngoài trời"],
+          correct: 1,
+        },
+        {
+          chapter: 2,
+          question: "Hàm Sigmoid thường dùng cho khái niệm nào?",
+          answers: [
+            "Chuyển tiếp mượt từ 0 đến 1",
+            "Giảm số chiều",
+            "Phân loại ảnh",
+            "Chuỗi thời gian",
+          ],
+          correct: 0,
+        },
+        {
+          chapter: 2,
+          question: "Hàm Bell khác Gaussian ở điểm nào?",
+          answers: [
+            "Không có tâm",
+            "Có thêm tham số điều chỉnh độ dốc",
+            "Không đối xứng",
+            "Không mượt",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 2,
+          question: "Trong giải mờ, LoM nghĩa là gì?",
+          answers: [
+            "Largest of Maximum",
+            "Least of Mean",
+            "Linear of Model",
+            "Logic of Membership",
+          ],
+          correct: 0,
+        },
+        {
+          chapter: 2,
+          question: "Aggregation thường dùng phép toán nào?",
+          answers: ["MIN", "MAX", "SUM", "DIVIDE"],
+          correct: 1,
+        },
+        {
+          chapter: 2,
+          question: "Điều khiển mờ giúp tránh hiện tượng gì?",
+          answers: [
+            "Overfitting",
+            "Chattering",
+            "Gradient explosion",
+            "Padding loss",
+          ],
+          correct: 1,
+        },
+
+        // ================= CHƯƠNG 3 =================
+        {
+          chapter: 3,
+          question: "MLP là viết tắt của gì?",
+          answers: [
+            "Multi Logic Process",
+            "Multi Layer Perceptron",
+            "Machine Learning Program",
+            "Multiple Linear Prediction",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 3,
+          question: "Thành phần nào quyết định tầm quan trọng của input?",
+          answers: ["Bias", "Weight", "Loss", "Epoch"],
+          correct: 1,
+        },
+        {
+          chapter: 3,
+          question: "Công thức tính tổng có trọng số là gì?",
+          answers: ["z = x + y", "z = Σ(wi·xi)+b", "z = wi/xi", "z = xi-b"],
+          correct: 1,
+        },
+        {
+          chapter: 3,
+          question: "Hàm ReLU được tính bằng công thức nào?",
+          answers: ["max(0,x)", "1/(1+e^-x)", "tanh(x)", "x²"],
+          correct: 0,
+        },
+        {
+          chapter: 3,
+          question: "Hàm Softmax thường dùng cho bài toán nào?",
+          answers: [
+            "Hồi quy tuyến tính",
+            "Phân loại đa lớp",
+            "Chuỗi thời gian",
+            "Nén dữ liệu",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 3,
+          question: "Forward Propagation là quá trình nào?",
+          answers: [
+            "Tính gradient",
+            "Lan truyền dữ liệu từ input đến output",
+            "Cập nhật weight",
+            "Chuẩn hóa dữ liệu",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 3,
+          question: "Loss Function dùng để làm gì?",
+          answers: [
+            "Tăng tốc training",
+            "Đo độ sai lệch dự đoán",
+            "Tạo dữ liệu",
+            "Lưu mô hình",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 3,
+          question: "Learning Rate quá lớn sẽ gây hiện tượng gì?",
+          answers: [
+            "Học quá chậm",
+            "Không hội tụ",
+            "Không có gradient",
+            "Overfitting giảm",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 3,
+          question: "Backpropagation truyền gradient theo hướng nào?",
+          answers: [
+            "Input → Output",
+            "Hidden → Input",
+            "Output → Input",
+            "Random",
+          ],
+          correct: 2,
+        },
+        {
+          chapter: 3,
+          question: "Adam là sự kết hợp của gì?",
+          answers: [
+            "CNN + RNN",
+            "Momentum + RMSProp",
+            "SGD + CNN",
+            "ReLU + Sigmoid",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 3,
+          question: "ARIMA xử lý tốt dữ liệu như thế nào?",
+          answers: [
+            "Không có xu hướng",
+            "Có xu hướng tăng giảm liên tục",
+            "Chỉ dữ liệu ảnh",
+            "Chỉ dữ liệu âm thanh",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 3,
+          question: "ARMA khác AR ở điểm nào?",
+          answers: [
+            "Có thêm phần sai số quá khứ",
+            "Không dùng dữ liệu cũ",
+            "Không cần learning rate",
+            "Không dùng hồi quy",
+          ],
+          correct: 0,
+        },
+        {
+          chapter: 3,
+          question: "Bias có vai trò gì trong neuron?",
+          answers: [
+            "Giảm kích thước dữ liệu",
+            "Dịch chuyển hàm kích hoạt",
+            "Tăng số lớp",
+            "Xóa gradient",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 3,
+          question: "Tanh có output nằm trong khoảng nào?",
+          answers: ["[0,1]", "[-1,1]", "[0,10]", "[-10,10]"],
+          correct: 1,
+        },
+        {
+          chapter: 3,
+          question: "Chuẩn hóa dữ liệu nhằm mục đích gì?",
+          answers: [
+            "Làm đẹp dữ liệu",
+            "Đưa các biến về cùng hệ quy chiếu",
+            "Xóa dữ liệu lỗi",
+            "Giảm số neuron",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 3,
+          question: "SGD là viết tắt của gì?",
+          answers: [
+            "Stochastic Gradient Descent",
+            "Standard Gradient Data",
+            "Sequential Graph Decoder",
+            "Smart Gradient Design",
+          ],
+          correct: 0,
+        },
+        {
+          chapter: 3,
+          question: "Gradient cho biết điều gì?",
+          answers: [
+            "Vị trí output",
+            "Hướng và mức độ cập nhật weight",
+            "Kích thước ảnh",
+            "Số lượng neuron",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 3,
+          question: "Epoch trong ví dụ học máy được hiểu là gì?",
+          answers: [
+            "Một lần lan truyền thẳng và ngược",
+            "Một neuron",
+            "Một activation",
+            "Một kernel",
+          ],
+          correct: 0,
+        },
+        {
+          chapter: 3,
+          question: "Learning rate quá nhỏ gây ra điều gì?",
+          answers: [
+            "Học quá nhanh",
+            "Học rất chậm",
+            "Overfit ngay lập tức",
+            "Gradient biến mất ngay",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 3,
+          question: "Hàm Linear thường dùng cho loại output nào?",
+          answers: [
+            "Output regression",
+            "Classification",
+            "Pooling",
+            "Attention",
+          ],
+          correct: 0,
+        },
+
+        // ================= CHƯƠNG 4 =================
+        {
+          chapter: 4,
+          question: "CNN chuyên dùng để xử lý loại dữ liệu nào?",
+          answers: ["Văn bản", "Hình ảnh", "Âm thanh", "Chuỗi thời gian"],
+          correct: 1,
+        },
+        {
+          chapter: 4,
+          question: "Điểm yếu lớn của MLP khi xử lý ảnh là gì?",
+          answers: [
+            "Thiếu activation",
+            "Quá nhiều tham số",
+            "Không có bias",
+            "Không có output",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 4,
+          question: "Kernel trong CNN là gì?",
+          answers: [
+            "Hàm loss",
+            "Bộ lọc đặc trưng",
+            "Gradient",
+            "Dữ liệu đầu vào",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 4,
+          question: "Stride là gì?",
+          answers: [
+            "Kích thước kernel",
+            "Bước nhảy của kernel",
+            "Số lượng filter",
+            "Số epoch",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 4,
+          question: "Padding có tác dụng chính là gì?",
+          answers: [
+            "Giảm số chiều",
+            "Tăng learning rate",
+            "Giữ thông tin biên và kiểm soát kích thước output",
+            "Tăng loss",
+          ],
+          correct: 2,
+        },
+        {
+          chapter: 4,
+          question: "Pooling layer dùng để làm gì?",
+          answers: [
+            "Tăng số tham số",
+            "Giảm kích thước feature map",
+            "Tăng độ sâu ảnh",
+            "Chuẩn hóa dữ liệu",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 4,
+          question: "Flatten layer dùng để làm gì?",
+          answers: [
+            "Chuyển tensor thành vector 1D",
+            "Tăng số filter",
+            "Giảm learning rate",
+            "Tính loss",
+          ],
+          correct: 0,
+        },
+        {
+          chapter: 4,
+          question: "Parameter sharing giúp CNN như thế nào?",
+          answers: [
+            "Tăng overfitting",
+            "Giảm số lượng tham số",
+            "Tăng kích thước ảnh",
+            "Giảm accuracy",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 4,
+          question: "ResNet nổi tiếng với kỹ thuật nào?",
+          answers: ["Pooling", "Skip Connection", "Softmax", "Normalization"],
+          correct: 1,
+        },
+        {
+          chapter: 4,
+          question: "YOLO là thuật toán dùng cho gì?",
+          answers: [
+            "Dịch máy",
+            "Object Detection",
+            "Xử lý âm thanh",
+            "Tóm tắt văn bản",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 4,
+          question: "Feature Map là gì?",
+          answers: [
+            "Output của filter sau convolution",
+            "Input ảnh gốc",
+            "Learning rate",
+            "Bias map",
+          ],
+          correct: 0,
+        },
+        {
+          chapter: 4,
+          question: "Padding thường thêm giá trị nào quanh ảnh?",
+          answers: ["255", "128", "1", "0"],
+          correct: 3,
+        },
+        {
+          chapter: 4,
+          question: "Max Pooling dùng để làm gì?",
+          answers: [
+            "Lấy giá trị lớn nhất trong vùng",
+            "Lấy trung bình",
+            "Tăng kích thước ảnh",
+            "Tăng số filter",
+          ],
+          correct: 0,
+        },
+        {
+          chapter: 4,
+          question: "AlexNet nổi tiếng vì lần đầu dùng mạnh yếu tố nào?",
+          answers: ["Transformer", "ReLU và GPU", "LSTM", "Attention"],
+          correct: 1,
+        },
+        {
+          chapter: 4,
+          question: "ResNet giải quyết vấn đề gì?",
+          answers: [
+            "Mạng quá sâu bị degradation",
+            "Thiếu dữ liệu",
+            "Thiếu output",
+            "Thiếu kernel",
+          ],
+          correct: 0,
+        },
+        {
+          chapter: 4,
+          question: "MobileNet phù hợp cho môi trường nào?",
+          answers: [
+            "Siêu máy tính",
+            "Thiết bị Edge/Mobile",
+            "Database server",
+            "Blockchain",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 4,
+          question: "Depthwise Separable Convolution giúp gì?",
+          answers: [
+            "Tăng FLOPs",
+            "Giảm phép tính",
+            "Tăng overfit",
+            "Tăng số tham số",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 4,
+          question: "YOLO dự đoán thêm gì ngoài class?",
+          answers: ["Bounding box", "Loss", "Gradient", "Kernel"],
+          correct: 0,
+        },
+        {
+          chapter: 4,
+          question: "Neck trong YOLO dùng để làm gì?",
+          answers: [
+            "Kết hợp đặc trưng nhiều tầng",
+            "Chuẩn hóa dữ liệu",
+            "Tính loss",
+            "Pooling",
+          ],
+          correct: 0,
+        },
+        {
+          chapter: 4,
+          question: "Backbone trong YOLO có nhiệm vụ gì?",
+          answers: [
+            "Sinh output cuối",
+            "Trích xuất đặc trưng",
+            "Giải mờ",
+            "Dự báo chuỗi",
+          ],
+          correct: 1,
+        },
+
+        // ================= CHƯƠNG 5 =================
+        {
+          chapter: 5,
+          question: "RNN được thiết kế để xử lý loại dữ liệu nào?",
+          answers: [
+            "Dữ liệu ảnh",
+            "Dữ liệu chuỗi thời gian",
+            "Dữ liệu bảng",
+            "Dữ liệu 3D",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 5,
+          question: "Hidden state trong RNN đóng vai trò gì?",
+          answers: ["Bộ nhớ ngắn hạn", "Hàm loss", "Output cuối", "Weight"],
+          correct: 0,
+        },
+        {
+          chapter: 5,
+          question: "Vấn đề lớn nhất của RNN là gì?",
+          answers: [
+            "Overfitting",
+            "Vanishing Gradient",
+            "Thiếu dữ liệu",
+            "Không có output",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 5,
+          question: "LSTM được tạo ra để khắc phục vấn đề nào?",
+          answers: [
+            "Thiếu activation",
+            "Vanishing Gradient",
+            "Thiếu bias",
+            "Thiếu pooling",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 5,
+          question: "Cell State trong LSTM là gì?",
+          answers: ["Bộ nhớ dài hạn", "Hàm kích hoạt", "Gradient", "Kernel"],
+          correct: 0,
+        },
+        {
+          chapter: 5,
+          question: "Cổng nào quyết định xóa thông tin cũ?",
+          answers: ["Input Gate", "Forget Gate", "Output Gate", "Hidden Gate"],
+          correct: 1,
+        },
+        {
+          chapter: 5,
+          question: "GRU là gì?",
+          answers: [
+            "CNN cải tiến",
+            "Biến thể rút gọn của LSTM",
+            "Hàm loss",
+            "Bộ lọc ảnh",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 5,
+          question: "LSTM phù hợp nhất cho bài toán nào?",
+          answers: [
+            "Dự báo chuỗi thời gian",
+            "Nén ảnh",
+            "Tăng tốc GPU",
+            "Xử lý đồ họa",
+          ],
+          correct: 0,
+        },
+        {
+          chapter: 5,
+          question: "MAE là viết tắt của gì?",
+          answers: [
+            "Mean Absolute Error",
+            "Maximum Accuracy Error",
+            "Mean Average Epoch",
+            "Multi Activation Error",
+          ],
+          correct: 0,
+        },
+        {
+          chapter: 5,
+          question: "MSE thường được dùng làm gì?",
+          answers: ["Kernel", "Loss Function", "Activation", "Optimizer"],
+          correct: 1,
+        },
+        {
+          chapter: 5,
+          question: "Exploding Gradient gây ra điều gì?",
+          answers: [
+            "Gradient tiến về 0",
+            "Sai số cực lớn",
+            "Mất dữ liệu ảnh",
+            "Thiếu output",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 5,
+          question: "Input Gate dùng để làm gì?",
+          answers: [
+            "Xóa thông tin",
+            "Thêm thông tin mới vào Cell State",
+            "Tạo kernel",
+            "Tính pooling",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 5,
+          question: "Output Gate quyết định điều gì?",
+          answers: [
+            "Phần thông tin xuất ra hidden state",
+            "Learning rate",
+            "Loss",
+            "Dataset",
+          ],
+          correct: 0,
+        },
+        {
+          chapter: 5,
+          question: "Peephole connection cho phép điều gì?",
+          answers: [
+            "Nhìn trực tiếp vào Cell State",
+            "Giảm neuron",
+            "Xóa gate",
+            "Tăng pooling",
+          ],
+          correct: 0,
+        },
+        {
+          chapter: 5,
+          question: "Bidirectional LSTM nghĩa là gì?",
+          answers: [
+            "Học hai chiều dữ liệu",
+            "Có hai output",
+            "Có hai loss",
+            "Có hai GPU",
+          ],
+          correct: 0,
+        },
+
+        // ================= CHƯƠNG 6 =================
+        {
+          chapter: 6,
+          question: "Transformer ra đời để giải quyết hạn chế của mô hình nào?",
+          answers: ["CNN", "GAN", "RNN", "MLP"],
+          correct: 2,
+        },
+        {
+          chapter: 6,
+          question: "Bài báo nổi tiếng khai sinh Transformer là gì?",
+          answers: [
+            "Deep Learning Forever",
+            "Attention Is All You Need",
+            "Neural Future",
+            "GPT Revolution",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 6,
+          question: "Word Embedding dùng để làm gì?",
+          answers: [
+            "Chuyển từ thành vector số",
+            "Nén ảnh",
+            "Tạo gradient",
+            "Tăng loss",
+          ],
+          correct: 0,
+        },
+        {
+          chapter: 6,
+          question: "Positional Encoding giúp Transformer làm gì?",
+          answers: [
+            "Tăng số lớp",
+            "Hiểu vị trí từ trong câu",
+            "Giảm memory",
+            "Giảm attention",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 6,
+          question: "Self-Attention giúp mô hình làm gì?",
+          answers: [
+            "Chỉ nhìn một từ",
+            "Quan tâm các từ liên quan trong câu",
+            "Giảm dữ liệu",
+            "Tăng overfitting",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 6,
+          question: "Trong Self-Attention, Q là viết tắt của gì?",
+          answers: ["Queue", "Query", "Quick", "Quality"],
+          correct: 1,
+        },
+        {
+          chapter: 6,
+          question: "Ưu điểm lớn của Transformer so với RNN là gì?",
+          answers: [
+            "Xử lý tuần tự",
+            "Xử lý song song",
+            "Ít dữ liệu hơn",
+            "Không cần GPU",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 6,
+          question: "Decoder trong Transformer hoạt động theo kiểu nào?",
+          answers: ["Random", "Autoregressive", "Pooling", "Clustering"],
+          correct: 1,
+        },
+        {
+          chapter: 6,
+          question: "Mô hình nào tiêu biểu cho Decoder-only?",
+          answers: ["BERT", "ResNet", "GPT", "LeNet"],
+          correct: 2,
+        },
+        {
+          chapter: 6,
+          question: "Nhược điểm lớn của Transformer là gì?",
+          answers: [
+            "Không dùng Attention",
+            "Độ phức tạp O(n²)",
+            "Không dùng GPU",
+            "Không học được dữ liệu lớn",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 6,
+          question:
+            "Self-Attention giúp kết nối các từ với khoảng cách như thế nào?",
+          answers: [
+            "Rất xa nhau",
+            "Chỉ gần nhau",
+            "Chỉ liên tiếp",
+            "Không liên quan nhau",
+          ],
+          correct: 0,
+        },
+        {
+          chapter: 6,
+          question: "K trong Q-K-V là gì?",
+          answers: ["Kernel", "Key", "Knowledge", "Keep"],
+          correct: 1,
+        },
+        {
+          chapter: 6,
+          question: "V trong Q-K-V là gì?",
+          answers: ["Value", "Vectorization", "Variable", "Vision"],
+          correct: 0,
+        },
+        {
+          chapter: 6,
+          question: "BERT thuộc loại kiến trúc nào?",
+          answers: ["Decoder-only", "Encoder-only", "CNN", "GAN"],
+          correct: 1,
+        },
+        {
+          chapter: 6,
+          question: "GPT thuộc loại kiến trúc nào?",
+          answers: ["Encoder-only", "Decoder-only", "CNN-only", "Hybrid CNN"],
+          correct: 1,
+        },
+        {
+          chapter: 6,
+          question: "Transformer có độ phức tạp attention là gì?",
+          answers: ["O(1)", "O(n)", "O(log n)", "O(n²)"],
+          correct: 3,
+        },
+        {
+          chapter: 6,
+          question: "Hallucination là hiện tượng gì?",
+          answers: [
+            "AI tự tăng tốc",
+            "AI sinh thông tin sai nhưng rất tự tin",
+            "AI bị mất dữ liệu",
+            "GPU quá nóng",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 6,
+          question: "Transfer Learning nghĩa là gì?",
+          answers: [
+            "Chuyển dữ liệu sang cloud",
+            "Pretrain rồi fine-tune cho tác vụ mới",
+            "Chuyển GPU",
+            "Chuyển database",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 6,
+          question: "Vision Transformer xử lý ảnh bằng cách nào?",
+          answers: [
+            "Dùng RNN",
+            "Chia ảnh thành các patch nhỏ",
+            "Dùng ARIMA",
+            "Dùng pooling lớn",
+          ],
+          correct: 1,
+        },
+        {
+          chapter: 6,
+          question:
+            "Decoder có lớp đặc biệt nào để tránh nhìn trước tương lai?",
+          answers: [
+            "Max Pooling",
+            "Masked Self-Attention",
+            "Dropout",
+            "BatchNorm",
+          ],
+          correct: 1,
+        },
+      ];
+
+      let currentQuestions = [];
+      let selectedAnswers = {};
+      let submitted = false;
+
+      const quizEl = document.getElementById("quiz");
+      const totalCountEl = document.getElementById("totalCount");
+      const answeredCountEl = document.getElementById("answeredCount");
+      const scoreCountEl = document.getElementById("scoreCount");
+      const resultEl = document.getElementById("result");
+
+      function loadQuiz() {
+        const chapter = document.getElementById("chapterSelect").value;
+        selectedAnswers = {};
+        submitted = false;
+        resultEl.classList.remove("show");
+        scoreCountEl.textContent = 0;
+
+        currentQuestions =
+          chapter === "all"
+            ? [...questions]
+            : questions.filter((q) => q.chapter == chapter);
+
+        renderQuiz();
+      }
+
+      function renderQuiz() {
+        quizEl.innerHTML = "";
+        totalCountEl.textContent = currentQuestions.length;
+        answeredCountEl.textContent = Object.keys(selectedAnswers).length;
+
+        currentQuestions.forEach((q, index) => {
+          const card = document.createElement("div");
+          card.className = "question-card";
+
+          const title = document.createElement("div");
+          title.className = "question-title";
+          title.textContent = `Câu ${index + 1}: ${q.question}`;
+          card.appendChild(title);
+
+          const answers = document.createElement("div");
+          answers.className = "answers";
+
+          q.answers.forEach((answer, answerIndex) => {
+            const answerEl = document.createElement("div");
+            answerEl.className = "answer";
+            answerEl.textContent = `${String.fromCharCode(65 + answerIndex)}. ${answer}`;
+
+            if (selectedAnswers[index] === answerIndex) {
+              answerEl.classList.add("selected");
+            }
+
+            if (submitted) {
+              if (answerIndex === q.correct) answerEl.classList.add("correct");
+              if (
+                selectedAnswers[index] === answerIndex &&
+                answerIndex !== q.correct
+              ) {
+                answerEl.classList.add("wrong");
+              }
+            }
+
+            answerEl.onclick = () => {
+              if (submitted) return;
+              selectedAnswers[index] = answerIndex;
+              renderQuiz();
+            };
+
+            answers.appendChild(answerEl);
+          });
+
+          card.appendChild(answers);
+          quizEl.appendChild(card);
+        });
+      }
+
+      function submitQuiz() {
+        if (currentQuestions.length === 0) return;
+
+        submitted = true;
+        let score = 0;
+
+        currentQuestions.forEach((q, index) => {
+          if (selectedAnswers[index] === q.correct) score++;
+        });
+
+        scoreCountEl.textContent = score;
+        answeredCountEl.textContent = Object.keys(selectedAnswers).length;
+
+        const percent = Math.round((score / currentQuestions.length) * 100);
+        let message = "";
+
+        if (percent >= 85) message = "Xuất sắc! Bạn nắm bài rất tốt.";
+        else if (percent >= 65) message = "Ổn rồi! Nên ôn lại vài câu sai.";
+        else if (percent >= 40) message = "Cần ôn thêm phần lý thuyết.";
+        else message = "Bạn nên học lại từ đầu từng chương.";
+
+        resultEl.innerHTML = `Bạn đúng ${score}/${currentQuestions.length} câu (${percent}%).<br>${message}`;
+        resultEl.classList.add("show");
+        renderQuiz();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function resetQuiz() {
+        selectedAnswers = {};
+        submitted = false;
+        scoreCountEl.textContent = 0;
+        answeredCountEl.textContent = 0;
+        resultEl.classList.remove("show");
+        renderQuiz();
+      }
+
+      function randomQuiz() {
+        selectedAnswers = {};
+        submitted = false;
+        resultEl.classList.remove("show");
+        scoreCountEl.textContent = 0;
+
+        currentQuestions = [...currentQuestions].sort(
+          () => Math.random() - 0.5,
+        );
+        renderQuiz();
+      }
+
+      loadQuiz();
+    </script>
+  </body>
+</html>
